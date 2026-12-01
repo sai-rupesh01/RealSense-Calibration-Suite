@@ -41,14 +41,11 @@ flowchart TB
         SOCK["Host docker socket"]
     end
 
-    subgraph GUI["gui container (Ubuntu 22.04)<br/>Tkinter + pyrealsense2 + docker CLI"]
-    end
+    GUI["gui container (Ubuntu 22.04)<br/>Tkinter + pyrealsense2 + docker CLI"]
 
-    subgraph ALLAN["allan container (ROS2 Humble)<br/>allan_variance_ros2"]
-    end
+    ALLAN["allan container (ROS2 Humble)<br/>allan_variance_ros2"]
 
-    subgraph KALIBR["kalibr container (ROS1 Noetic)<br/>Kalibr"]
-    end
+    KALIBR["kalibr container (ROS1 Noetic)<br/>Kalibr"]
 
     DATA[("./data<br/>shared bind mount -> /data")]
 
