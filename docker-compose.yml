@@ -1,0 +1,46 @@
+# Three services sharing ./data at /data:
+#   gui    - the Tkinter app (RealSense + orchestrator). Runs ROS tools by
+#            `docker exec`-ing into the allan/kalibr containers.
+#   allan  - ROS2 Humble + allan_variance_ros2 (idles).
+#   kalibr - ROS1 Noetic + Kalibr (idles).
+#
+# The GUI needs X11 + USB (privileged, host net) and the docker socket to reach
+# its siblings. allan/kalibr just need the shared data folder.
+
+services:
+  allan:
+    build: ./allan
+    image: rscal-allan-img
+    container_name: rscal-allan
+    volumes:
+      - ./data:/data
+    command: ["sleep", "infinity"]
+    restart: unless-stopped
+
+  kalibr:
+    build: ./kalibr
+    image: rscal-kalibr-img
+    container_name: rscal-kalibr
+    volumes:
+      - ./data:/data
+    command: ["sleep", "infinity"]
+    restart: unless-stopped
+
+  gui:
+    build: ./gui
+    image: rscal-gui-img
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /dev:/dev
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - allan
+      - kalibr
+    stdin_open: true
+    tty: true

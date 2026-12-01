@@ -1,0 +1,5 @@
+imu_topic: "/camera/camera/imu"
+imu_rate: 200
+measure_rate: 200
+sequence_duration: 43200
+sequence_offset: 0

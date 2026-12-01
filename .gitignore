@@ -1,0 +1,20 @@
+# --- Bind-mounted scratch data (see data/PUT_FILES_HERE.txt) ---
+# data/ is a user-populated bind mount for recordings (.bag / .mcap, often
+# multi-GB) and generated outputs (csv/yaml/pdf reports). None of that is
+# meant to be version controlled. Keep only the small, human-authored
+# config/placeholder files that ship with the repo.
+data/*
+!data/PUT_FILES_HERE.txt
+!data/target.yaml
+!data/d455_imu_config.yaml
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- Docker / env / logs / OS clutter ---
+.env
+*.log
+.DS_Store

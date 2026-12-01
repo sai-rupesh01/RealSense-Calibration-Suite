@@ -1,0 +1,9 @@
+Drop your calibration inputs here. Every container sees this folder at /data.
+
+  - ROS2 bag folder of stationary IMU data        (Allan Variance)
+  - target.yaml  (AprilGrid)                       (Kalibr intrinsic/extrinsic)
+  - <name>.bag   ROS1 camera bag                    (Kalibr intrinsic)
+  - <name>.bag   ROS1 camera+IMU motion bag         (Kalibr extrinsic)
+
+Outputs (allan_variance.csv, imu.yaml, camchain*.yaml, *.pdf reports) are
+written back here by the tools.

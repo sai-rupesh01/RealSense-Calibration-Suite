@@ -1,0 +1,15 @@
+# pyrealsense2 bundles its own librealsense native library (incl. on-chip
+# auto-calibration), so no system SDK package is required.
+pyrealsense2
+
+# Intel's rs-imu-calibration.py calls ndarray.tostring(), which was REMOVED in
+# numpy 2.0. Pin below 2.x or the IMU "write to device" step crashes.
+numpy<2
+
+# Live preview frame conversion.
+pillow
+
+# ROS2 -> ROS1 bag conversion for the Kalibr steps. Pure Python: it reads and
+# writes both bag formats without a ROS install, so the conversion runs in this
+# container rather than needing a ROS1 sibling.
+rosbags
